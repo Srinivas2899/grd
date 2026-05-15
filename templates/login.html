@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GRD School Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="login-body">
+
+<div class="login-card">
+    <div class="logo-circle">GRD</div>
+    <h1>GRD School</h1>
+    <p>Dehradun Attendance System</p>
+
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="demo-box">
+        <p><strong>Admin Login</strong></p>
+        <p>Username: admin</p>
+        <p>Password: admin123</p>
+    </div>
+</div>
+
+</body>
+</html>

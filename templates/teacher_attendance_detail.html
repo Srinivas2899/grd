@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Detail</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>My Attendance Detail</span>
+    </div>
+    <a href="/teacher-history" class="logout-btn">Back</a>
+</nav>
+
+<main class="container">
+
+    <section class="welcome-section">
+        <h1>Class {{ class_name }} Attendance</h1>
+        <p>Date: {{ date }}</p>
+
+        <div class="action-row">
+            <a class="primary-btn" href="/edit-attendance/{{ date }}/{{ session.user_id }}/{{ class_name }}">
+                Edit Attendance
+            </a>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ present_students|length + absent_students|length }}</h3>
+            <p>Total Students</p>
+        </div>
+        <div class="stat-card green">
+            <h3>{{ present_students|length }}</h3>
+            <p>Present</p>
+        </div>
+        <div class="stat-card red">
+            <h3>{{ absent_students|length }}</h3>
+            <p>Absent</p>
+        </div>
+    </section>
+
+    <h2 class="section-title">Present Students</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in present_students %}
+                <tr>
+                    <td>{{ student.roll_number }}</td>
+                    <td>{{ student.name }}</td>
+                    <td><span class="green-text">Present</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="section-title margin-top">Absent Students</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in absent_students %}
+                <tr>
+                    <td>{{ student.roll_number }}</td>
+                    <td>{{ student.name }}</td>
+                    <td><span class="red-text">Absent</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+</body>
+</html>

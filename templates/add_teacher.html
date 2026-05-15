@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Teacher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Add Teacher</span>
+    </div>
+    <a href="/admin-dashboard" class="logout-btn">Back</a>
+</nav>
+
+<main class="container small-container">
+
+    <div class="form-card">
+        <h1>Add New Teacher</h1>
+        <p>Create teacher login ID and assign class.</p>
+
+        {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label>Teacher Name</label>
+            <input type="text" name="name" required>
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="text" name="password" required>
+
+            <label>Assign Class</label>
+            <input type="text" name="assigned_class" placeholder="Example: 5-A" required>
+
+            <button type="submit">Create Teacher</button>
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>

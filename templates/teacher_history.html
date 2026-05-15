@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance History</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Teacher Attendance History</span>
+    </div>
+    <a href="/teacher-dashboard" class="logout-btn">Back</a>
+</nav>
+
+<main class="container">
+
+    <h1 class="section-title">My Attendance History</h1>
+
+    {% if records %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Class</th>
+                    <th>Total</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                    <th>Submitted Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.class_name }}</td>
+                    <td>{{ record.total_count }}</td>
+                    <td>{{ record.present_count }}</td>
+                    <td>{{ record.absent_count }}</td>
+                    <td>{{ record.time }}</td>
+                    <td>
+                        <a class="small-btn" href="/teacher-attendance-detail/{{ record.date }}/{{ record.class_name }}">View</a>
+                        <a class="small-btn" href="/edit-attendance/{{ record.date }}/{{ session.user_id }}/{{ record.class_name }}">Edit</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>No history found</h3>
+        <p>Your submitted attendance history will appear here.</p>
+    </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

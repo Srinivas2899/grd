@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Student List - Class {{ assigned_class }}</span>
+    </div>
+    <a href="/teacher-dashboard" class="logout-btn">Back</a>
+</nav>
+
+<main class="container">
+
+    <div class="action-row">
+        <h1>Students - Class {{ assigned_class }}</h1>
+        <a href="/add-student" class="primary-btn">Add Student</a>
+    </div>
+
+    {% if students %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.roll_number }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.class_name }}</td>
+                    <td>
+                        <a href="/edit-student/{{ student.id }}" class="small-btn">Edit</a>
+                        <a href="/delete-student/{{ student.id }}" class="small-btn danger-btn"
+                           onclick="return confirm('Are you sure you want to delete this student?')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="action-row bottom-action">
+        <a href="/attendance" class="primary-btn">Take Attendance</a>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>No students added yet</h3>
+        <p>Add students first, then take attendance.</p>
+    </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

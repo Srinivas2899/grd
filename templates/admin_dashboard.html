@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Principal Admin Panel</span>
+    </div>
+    <a href="/logout" class="logout-btn">Logout</a>
+</nav>
+
+<main class="container">
+
+    <section class="welcome-section">
+        <h1>Welcome, {{ name }}</h1>
+        <p>Manage teachers, students and attendance reports.</p>
+    </section>
+
+    <div class="action-row">
+        <a href="/add-teacher" class="primary-btn">Add Teacher</a>
+        <a href="/teacher-list" class="secondary-btn">View Teachers</a>
+    </div>
+
+    <section class="stats-grid admin-grid">
+        <div class="stat-card">
+            <h3>{{ total_teachers }}</h3>
+            <p>Total Teachers</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ total_students }}</h3>
+            <p>Total Students</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ total_classes }}</h3>
+            <p>Total Classes</p>
+        </div>
+
+        <div class="stat-card green">
+            <h3>{{ submitted_today }}</h3>
+            <p>Submitted Today</p>
+        </div>
+
+        <div class="stat-card green">
+            <h3>{{ total_present }}</h3>
+            <p>Present Today</p>
+        </div>
+
+        <div class="stat-card red">
+            <h3>{{ total_absent }}</h3>
+            <p>Absent Today</p>
+        </div>
+    </section>
+
+    <section class="filter-card">
+        <h2>Filter Attendance Reports</h2>
+
+        <form method="GET" action="/admin-dashboard" class="filter-form">
+            <div>
+                <label>Date</label>
+                <input type="date" name="date" value="{{ filter_date or '' }}">
+            </div>
+
+            <div>
+                <label>Teacher</label>
+                <select name="teacher">
+                    <option value="">All Teachers</option>
+
+                    {% for teacher in teachers %}
+                    <option 
+                        value="{{ teacher.id }}"
+                        {% if filter_teacher and filter_teacher|int == teacher.id %}selected{% endif %}
+                    >
+                        {{ teacher.name }} - {{ teacher.assigned_class }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Class</label>
+                <select name="class_name">
+                    <option value="">All Classes</option>
+
+                    {% for class in classes %}
+                    <option 
+                        value="{{ class.class_name }}"
+                        {% if filter_class == class.class_name %}selected{% endif %}
+                    >
+                        {{ class.class_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-buttons">
+                <button type="submit">Apply Filter</button>
+                <a href="/admin-dashboard" class="secondary-btn">Clear</a>
+            </div>
+        </form>
+    </section>
+
+    <h2 class="section-title">Attendance Reports</h2>
+
+    {% if records %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Class</th>
+                    <th>Teacher</th>
+                    <th>Total</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.class_name }}</td>
+                    <td>{{ record.teacher_name }}</td>
+                    <td>{{ record.total_count }}</td>
+                    <td>{{ record.present_count }}</td>
+                    <td>{{ record.absent_count }}</td>
+                    <td>{{ record.time }}</td>
+                    <td>
+                        <a 
+                            class="small-btn" 
+                            href="/attendance-detail/{{ record.date }}/{{ record.teacher_id }}/{{ record.class_name }}"
+                        >
+                            View
+                        </a>
+
+                        <a 
+                            class="small-btn" 
+                            href="/edit-attendance/{{ record.date }}/{{ record.teacher_id }}/{{ record.class_name }}"
+                        >
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+        <h3>No attendance found</h3>
+        <p>Try changing your filter or submit attendance first.</p>
+    </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

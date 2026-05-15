@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Take Attendance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Take Attendance</span>
+    </div>
+    <a href="/teacher-dashboard" class="logout-btn">Back</a>
+</nav>
+
+<main class="container">
+
+    {% if already_submitted > 0 %}
+    <div class="empty-state">
+        <h3>Attendance already submitted today</h3>
+        <p>You cannot submit attendance twice for the same day. You can edit it from Attendance History.</p>
+    </div>
+    {% else %}
+
+    <section class="attendance-header">
+        <div>
+            <h1>Class {{ assigned_class }}</h1>
+            <p>Teacher: {{ teacher }}</p>
+            <p>Date: {{ today }}</p>
+        </div>
+
+        <div class="summary-box">
+            <p>Total: <strong id="totalCount">{{ students|length }}</strong></p>
+            <p>Present: <strong id="presentCount">{{ students|length }}</strong></p>
+            <p>Absent: <strong id="absentCount">0</strong></p>
+        </div>
+    </section>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search student...">
+    </div>
+
+    <form method="POST">
+        <div class="student-list">
+            {% for student in students %}
+            <div class="student-card">
+                <div>
+                    <h3>{{ student.name }}</h3>
+                    <p>Roll No: {{ student.roll_number }}</p>
+                </div>
+
+                <label class="toggle-row">
+                    <span>Absent</span>
+                    <input type="checkbox" name="absent" value="{{ student.id }}" class="absent-toggle">
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="sticky-submit">
+            <button type="submit" class="primary-btn full-btn">Submit Attendance</button>
+        </div>
+    </form>
+
+    {% endif %}
+
+</main>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>

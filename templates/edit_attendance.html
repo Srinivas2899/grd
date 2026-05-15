@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Attendance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Edit Attendance</span>
+    </div>
+    <a href="{{ back_url }}" class="logout-btn">Back</a>
+</nav>
+
+<main class="container">
+
+    <section class="welcome-section">
+        <h1>Edit Attendance - Class {{ class_name }}</h1>
+        <p>Teacher: {{ teacher.name }}</p>
+        <p>Date: {{ date }}</p>
+    </section>
+
+    {% if students %}
+    <form method="POST">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Student Name</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.roll_number }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>
+                            <input 
+                                type="radio"
+                                name="status_{{ student.attendance_id }}"
+                                value="Present"
+                                {% if student.status == "Present" %}checked{% endif %}
+                            >
+                        </td>
+                        <td>
+                            <input 
+                                type="radio"
+                                name="status_{{ student.attendance_id }}"
+                                value="Absent"
+                                {% if student.status == "Absent" %}checked{% endif %}
+                            >
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <button type="submit" class="primary-btn full-btn">Save Attendance Changes</button>
+    </form>
+    {% else %}
+    <div class="empty-state">
+        <h3>No attendance data found</h3>
+        <p>This record does not have any attendance entries.</p>
+    </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Teacher Portal</span>
+    </div>
+    <a href="/logout" class="logout-btn">Logout</a>
+</nav>
+
+<main class="container">
+
+    <section class="welcome-section">
+        <h1>Welcome, {{ name }}</h1>
+        <p>Today: {{ today }}</p>
+    </section>
+
+    <section class="class-card big-card">
+        <h2>Assigned Class: {{ assigned_class }}</h2>
+        <p>You can manage students and attendance for this class only.</p>
+
+        <div class="action-row">
+            <a href="/add-student" class="primary-btn">Add Student</a>
+            <a href="/student-list" class="secondary-btn">View Students</a>
+            <a href="/teacher-history" class="secondary-btn">Attendance History</a>
+
+            {% if student_count > 0 and attendance_submitted == 0 %}
+            <a href="/attendance" class="primary-btn">Take Attendance</a>
+            {% elif attendance_submitted > 0 %}
+            <span class="status-badge submitted">Attendance Submitted Today</span>
+            {% else %}
+            <span class="status-badge pending">Add students first</span>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ student_count }}</h3>
+            <p>Total Students</p>
+        </div>
+        <div class="stat-card green">
+            <h3>{{ 1 if attendance_submitted > 0 else 0 }}</h3>
+            <p>Submitted Today</p>
+        </div>
+        <div class="stat-card orange">
+            <h3>{{ 0 if attendance_submitted > 0 else 1 }}</h3>
+            <p>Pending Attendance</p>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

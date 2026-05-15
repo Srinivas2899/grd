@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Teacher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Edit Teacher</span>
+    </div>
+    <a href="/teacher-list" class="logout-btn">Back</a>
+</nav>
+
+<main class="container small-container">
+
+    <div class="form-card">
+        <h1>Edit Teacher</h1>
+
+        <form method="POST">
+            <label>Teacher Name</label>
+            <input type="text" name="name" value="{{ teacher.name }}" required>
+
+            <label>Username</label>
+            <input type="text" name="username" value="{{ teacher.username }}" required>
+
+            <label>Password</label>
+            <input type="text" name="password" value="{{ teacher.password }}" required>
+
+            <label>Assigned Class</label>
+            <input type="text" name="assigned_class" value="{{ teacher.assigned_class }}" required>
+
+            <button type="submit">Update Teacher</button>
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>

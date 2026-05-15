@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Teacher List</span>
+    </div>
+    <a href="/admin-dashboard" class="logout-btn">Back</a>
+</nav>
+
+<main class="container">
+
+    <div class="action-row">
+        <h1>All Teachers</h1>
+        <a href="/add-teacher" class="primary-btn">Add Teacher</a>
+    </div>
+
+    {% if teachers %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Teacher Name</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Assigned Class</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for teacher in teachers %}
+                <tr>
+                    <td>{{ teacher.name }}</td>
+                    <td>{{ teacher.username }}</td>
+                    <td>{{ teacher.password }}</td>
+                    <td>{{ teacher.assigned_class }}</td>
+                    <td>
+                        <a href="/edit-teacher/{{ teacher.id }}" class="small-btn">Edit</a>
+                        <a href="/delete-teacher/{{ teacher.id }}" class="small-btn danger-btn"
+                           onclick="return confirm('Are you sure you want to delete this teacher?')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>No teachers added yet</h3>
+        <p>Add your first teacher.</p>
+    </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

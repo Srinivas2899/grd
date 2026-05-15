@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Edit Student</span>
+    </div>
+    <a href="/student-list" class="logout-btn">Back</a>
+</nav>
+
+<main class="container small-container">
+
+    <div class="form-card">
+        <h1>Edit Student</h1>
+
+        <form method="POST">
+            <label>Student Name</label>
+            <input type="text" name="name" value="{{ student.name }}" required>
+
+            <label>Roll Number</label>
+            <input type="number" name="roll_number" value="{{ student.roll_number }}" required>
+
+            <button type="submit">Update Student</button>
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Submitted</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div>
+        <h2>GRD School</h2>
+        <span>Attendance Submitted</span>
+    </div>
+    <a href="/teacher-dashboard" class="logout-btn">Dashboard</a>
+</nav>
+
+<main class="container">
+
+    <div class="success-card">
+        <div class="success-icon">✓</div>
+
+        <h1>Attendance Submitted Successfully</h1>
+        <p>Class {{ class_name }} attendance has been submitted.</p>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>{{ total_students }}</h3>
+                <p>Total Students</p>
+            </div>
+            <div class="stat-card green">
+                <h3>{{ present_count }}</h3>
+                <p>Present</p>
+            </div>
+            <div class="stat-card red">
+                <h3>{{ absent_count }}</h3>
+                <p>Absent</p>
+            </div>
+        </section>
+
+        <h2>WhatsApp Message Preview</h2>
+        <pre class="message-preview">{{ message }}</pre>
+
+        <a href="{{ whatsapp_link }}" target="_blank" class="primary-btn whatsapp-btn">
+            Send to WhatsApp
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>
